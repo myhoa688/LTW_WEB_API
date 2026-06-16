@@ -1,0 +1,48 @@
+﻿@model VuongThiMyHoa_2380600688.Models.StudentViewModel
+
+@{
+    ViewData["Title"] = "Chỉnh sửa thông tin Sinh viên";
+}
+
+<div class="container mt-4">
+    <div class="card">
+        <div class="card-header bg-primary text-white">
+            <h2 class="mb-0">Chỉnh sửa thông tin</h2>
+        </div>
+        <div class="card-body">
+            <form asp-action="Edit" method="post">
+                <input type="hidden" asp-for="Id" />
+
+                <div class="mb-3">
+                    <label asp-for="HoTen" class="form-label">Họ tên:</label>
+                    <input asp-for="HoTen" class="form-control" placeholder="Nhập họ tên..." />
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="MSSV" class="form-label">MSSV:</label>
+                    <input asp-for="MSSV" class="form-control" placeholder="Nhập mã số sinh viên..." />
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Lop" class="form-label">Lớp:</label>
+                    <input asp-for="Lop" class="form-control" placeholder="Nhập tên lớp..." />
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="HinhAnh" class="form-label">Tên file hình ảnh:</label>
+                    <input asp-for="HinhAnh" class="form-control" placeholder="Ví dụ: myhoa.jpg" />
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="GioiThieu" class="form-label">Câu giới thiệu:</label>
+                    <textarea asp-for="GioiThieu" class="form-control" rows="4" placeholder="Viết một vài dòng về bản thân..."></textarea>
+                </div>
+
+                <div class="mt-4">
+                    <button type="submit" class="btn btn-primary px-4">Cập nhật</button>
+                    <a asp-action="List" class="btn btn-secondary px-4">Hủy</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

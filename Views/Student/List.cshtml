@@ -1,0 +1,38 @@
+﻿@model IEnumerable<VuongThiMyHoa_2380600688.Models.StudentViewModel>
+
+@{
+    ViewData["Title"] = "Danh sách sinh viên";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<p><a asp-action="Add" class="btn btn-primary">Thêm sinh viên mới</a></p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Hình</th>
+            <th>Họ Tên</th>
+            <th>MSSV</th>
+            <th>Lớp</th>
+            <th>Giới thiệu</th>
+            <th>Thao tác</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td><img src="~/images/@item.HinhAnh" width="50" height="60" /></td>
+                <td>@item.HoTen</td>
+                <td>@item.MSSV</td>
+                <td>@item.Lop</td>
+                <td>@item.GioiThieu</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id">Sửa</a> |
+                    <a asp-action="Delete" asp-route-id="@item.Id" onclick="return confirm('Xóa hả?')">Xóa</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
